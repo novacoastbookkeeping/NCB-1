@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nova Coast - Brochure</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      /* Ensures background colors print perfectly when saving to PDF */
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      background-color: #e2e8f0;
+    }
+    
+    @page {
+      size: letter; /* Standard 8.5x11 inches */
+      margin: 0;
+    }
+    
+    .print-page {
+      width: 8.5in;
+      height: 11in;
+      margin: 0 auto;
+      background: white;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-col;
+    }
+    
+    @media print {
+      body { background: white; margin: 0; padding: 0; }
+      .no-print { display: none !important; }
+      .print-page { box-shadow: none; margin: 0; }
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { teal: { DEFAULT: '#0f766e', 50: '#f0fdfa' } } } }
+    }
+  </script>
+</head>
+<body class="flex flex-col items-center py-10">
+
+  <!-- Print Button (Hidden on actual PDF) -->
+  <div class="no-print mb-8 text-center flex flex-col items-center">
+    <p class="text-slate-600 mb-4 max-w-lg">This is your print-ready brochure. Click the button below, and change the printer destination to <strong>"Save as PDF"</strong>.</p>
+    <button onclick="window.print()" class="bg-teal hover:bg-slate-900 text-white px-8 py-3 rounded-full font-bold uppercase tracking-widest text-xs transition-colors shadow-lg flex items-center gap-2">
+      <i data-lucide="download" class="w-4 h-4"></i> Download PDF
+    </button>
+  </div>
+
+  <!-- The Actual 8.5x11 Brochure Page -->
+  <div class="print-page shadow-2xl bg-slate-50 flex flex-col">
+    
+    <!-- Top Header Ribbon -->
+    <header class="bg-slate-900 text-white p-12 relative overflow-hidden">
+      <!-- Abstract Graphic -->
+      <div class="absolute -top-10 -right-10 w-64 h-64 bg-teal/20 rounded-full blur-[40px]"></div>
+      
+      <div class="flex justify-between items-center relative z-10">
+        <div class="flex items-center gap-3">
+          <i data-lucide="anchor" class="w-10 h-10 text-teal"></i>
+          <div>
+            <h1 class="text-3xl font-bold tracking-tight">Nova Coast</h1>
+            <p class="text-teal font-medium tracking-widest uppercase text-xs">Bookkeeping</p>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="text-sm font-medium text-slate-300">Halifax, NS</p>
+        </div>
+      </div>
+
+      <div class="mt-12 relative z-10">
+        <h2 class="text-5xl font-bold leading-tight mb-4">Clarity for<br/><span class="text-teal">Atlantic Business.</span></h2>
+        <p class="text-slate-300 max-w-md text-sm leading-relaxed">
+          Moving beyond standard spreadsheets to become your proactive financial partner. We manage the complexity of your books, so you can steer the ship.
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-12">
+      
+      <!-- Philosophy Section -->
+      <div class="mb-12">
+        <h3 class="text-teal font-bold tracking-widest uppercase text-xs mb-2">Our Philosophy</h3>
+        <h4 class="text-2xl font-bold text-slate-900 mb-4">The Antidote to Traditional Accounting</h4>
+        <p class="text-slate-600 text-sm leading-relaxed max-w-2xl">
+          Most business owners only hear from their bookkeeper when taxes are due. We believe your financial data should be a compass, not just a historical record. We operate as a seamless extension of your leadership team.
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <h3 class="text-teal font-bold tracking-widest uppercase text-xs mb-4 border-b border-slate-200 pb-2">Comprehensive Expertise</h3>
+      
+      <div class="grid grid-cols-2 gap-x-8 gap-y-6">
+        
+        <!-- Service -->
+        <div class="flex gap-4">
+          <div class="bg-slate-200 w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+            <i data-lucide="file-text" class="w-5 h-5 text-teal"></i>
+          </div>
+          <div>
+            <h5 class="font-bold text-slate-900 text-sm mb-1">Full-Cycle Bookkeeping</h5>
+            <p class="text-slate-600 text-xs leading-relaxed">Meticulous tracking of every transaction ensuring ledgers are pristine, balanced, and perfectly organized.</p>
+          </div>
+        </div>
+
+        <!-- Service -->
+        <div class="flex gap-4">
+          <div class="bg-slate-200 w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5 text-teal"></i>
+          </div>
+          <div>
+            <h5 class="font-bold text-slate-900 text-sm mb-1">HST/GST Compliance</h5>
+            <p class="text-slate-600 text-xs leading-relaxed">Navigate CRA requirements with unwavering confidence through precise tracking, remittance, and filing.</p>
+          </div>
+        </div>
+
+        <!-- Service -->
+        <div class="flex gap-4">
+          <div class="bg-slate-200 w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+            <i data-lucide="users" class="w-5 h-5 text-teal"></i>
+          </div>
+          <div>
+            <h5 class="font-bold text-slate-900 text-sm mb-1">Payroll Management</h5>
+            <p class="text-slate-600 text-xs leading-relaxed">Seamless, on-time payroll delivery including managing deductions, T4s, and ROEs.</p>
+          </div>
+        </div>
+
+        <!-- Service -->
+        <div class="flex gap-4">
+          <div class="bg-slate-200 w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+            <i data-lucide="calculator" class="w-5 h-5 text-teal"></i>
+          </div>
+          <div>
+            <h5 class="font-bold text-slate-900 text-sm mb-1">Year-End Preparation</h5>
+            <p class="text-slate-600 text-xs leading-relaxed">Transform year-end from a crisis into a smooth handoff with audit-ready corporate tax packages.</p>
+          </div>
+        </div>
+        
+        <!-- Service -->
+        <div class="flex gap-4">
+          <div class="bg-slate-200 w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+            <i data-lucide="landmark" class="w-5 h-5 text-teal"></i>
+          </div>
+          <div>
+            <h5 class="font-bold text-slate-900 text-sm mb-1">Corporate & Personal Tax</h5>
+            <p class="text-slate-600 text-xs leading-relaxed">Comprehensive tax preparation and filing aligned to maximize savings and ensure strict CRA compliance.</p>
+          </div>
+        </div>
+        
+        <!-- Service -->
+        <div class="flex gap-4">
+          <div class="bg-slate-200 w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+            <i data-lucide="history" class="w-5 h-5 text-teal"></i>
+          </div>
+          <div>
+            <h5 class="font-bold text-slate-900 text-sm mb-1">Historical Catch-up</h5>
+            <p class="text-slate-600 text-xs leading-relaxed">Specialized in untangling messy histories and bringing your financial baseline up to our meticulous standard.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Footer Bar -->
+    <footer class="bg-teal p-8 text-white flex justify-between items-end">
+      <div>
+        <p class="font-bold text-lg mb-4">Ready to elevate your standards?</p>
+        <div class="flex gap-8">
+          <div class="flex items-center gap-2">
+            <i data-lucide="phone" class="w-4 h-4 text-teal-100"></i>
+            <span class="text-sm">+1 782-899-0409</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="phone" class="w-4 h-4 text-teal-100"></i>
+            <span class="text-sm">+1 548-333-4822</span>
+          </div>
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center gap-2 justify-end">
+            <i data-lucide="mail" class="w-4 h-4 text-teal-100"></i>
+            <span class="text-sm font-medium">novacoastbookkeeping@gmail.com</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>
