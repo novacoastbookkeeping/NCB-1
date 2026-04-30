@@ -33,6 +33,7 @@ import {
   Shield
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 
 // Define the steps for the quote engine
 type Step = 1 | 2 | 3 | 4;
@@ -811,7 +812,7 @@ export default function App() {
         </div>
       </footer>
 
+      <Analytics />
     </div>
   );
 }
-
